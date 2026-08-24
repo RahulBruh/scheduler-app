@@ -8,3 +8,5 @@ backend/.env
 
 # Never commit real secrets or the logged-in Canvas session
 backend/canvas_storage_state.json
+backend/canvas_login_done.flag
+backend/*.log

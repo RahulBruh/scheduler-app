@@ -38,7 +38,10 @@ def _ensure_day_generated(session: Session, day: date_) -> list[Task]:
     from agent.scheduler import generate_fixed_tasks
 
     existing = session.exec(select(Task).where(Task.date == day)).all()
-    if existing:
+    # Only skip generation if the daily skeleton itself already exists - a day
+    # can otherwise have agent-added assignment tasks (from a run that fired
+    # before anyone opened this date) with no fixed anchors yet.
+    if any(t.source == "fixed" for t in existing):
         return sorted(existing, key=lambda t: t.start_time)
 
     prefs = session.get(Preferences, 1) or Preferences(id=1)
