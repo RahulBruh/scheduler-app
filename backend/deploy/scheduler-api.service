@@ -1,0 +1,14 @@
+[Unit]
+Description=Personal Scheduler API
+After=network.target
+
+[Service]
+Type=simple
+User=scheduler
+WorkingDirectory=/opt/scheduler-app/backend
+EnvironmentFile=/opt/scheduler-app/backend/.env
+ExecStart=/opt/scheduler-app/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

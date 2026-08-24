@@ -1,0 +1,9 @@
+[Unit]
+Description=Personal Scheduler - morning Canvas agent run
+
+[Service]
+Type=oneshot
+User=scheduler
+WorkingDirectory=/opt/scheduler-app/backend
+EnvironmentFile=/opt/scheduler-app/backend/.env
+ExecStart=/opt/scheduler-app/backend/.venv/bin/python -m agent.run_agent --kind morning
